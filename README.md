@@ -43,4 +43,4 @@ mkDeck 每列：`[名稱, 英文, emoji, 色相, 意象, 意涵, 光明面, 陰�
 - 範例：`https://cyysongyy.github.io/card-oracle/?deck=growth`（成長）
 - 可列出多個：`?deck=growth,communication`
 - 首頁「要分享的測驗」下拉選單可直接產生各牌組專屬 QR Code、複製連結、下載或列印。
-- 牌組代號：animals、plants、food、fruit、drinks、landscape、colors、shapes、house、dreams、weather、vehicles、objects、archetypes、scenes、music、emotions、iceberg、selfcare、communication、growth、relations、values、strengths、careers、body、gestures、childhood、fairytales、sports、campus、leadership
+- 牌組代號：animals、plants、food、fruit、drinks、landscape、colors、shapes、house、dreams、weather、seasons、vehicles、objects、archetypes、scenes、music、emotions、iceberg、selfcare、communication、growth、relations、values、strengths、careers、body、gestures、childhood、fairytales、sports、campus、leadership
