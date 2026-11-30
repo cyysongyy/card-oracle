@@ -153,7 +153,7 @@
 
   var GROUPS = [
     ["🌿 自然萬象", ["plants", "animals", "food", "fruit", "drinks", "landscape"]],
-    ["🔮 投射意象", ["colors", "shapes", "house", "dreams", "weather", "seasons", "vehicles", "objects", "archetypes", "scenes", "music"]],
+    ["🔮 投射意象", ["colors", "shapes", "house", "dreams", "weather", "seasons", "seasons4", "vehicles", "objects", "archetypes", "scenes", "music"]],
     ["🧠 心理探索", ["values", "strengths", "careers", "body", "gestures", "childhood", "fairytales", "sports"]],
     ["💗 SEL 社會情緒", ["emotions", "iceberg", "selfcare", "communication", "growth", "relations"]],
     ["💼 生活與職場", ["campus", "leadership"]],
