@@ -777,6 +777,17 @@ const ARCI_SC=[
  {t:"某班發生學生衝突，家長很關心後續處理",p:[["👨‍🏫","導師"],["🏃","學務主任"],["💗","輔導老師"],["🧑‍💼","校長"],["👪","雙方家長"],["🧒","當事學生"],["👩‍⚕️","校護"]]},
  {t:"校慶改成半天的社區市集",p:[["🧑‍💼","校長"],["🏃","學務主任"],["🧰","總務主任"],["🏘️","里長與社區"],["👪","家長會"],["👨‍🏫","導師"],["🧒","學生自治會"]]}
 ];
+/* AI 判讀（ARCI）參考答案：順序對應 ARCI_SC 各情境的人物順序 */
+const ARCI_KEY=[
+ {a:["R","A","C","C","I","I","C"],why:"段考週調整由<b>校長</b>在行政會議拍板（A）；<b>教務主任</b>排行事曆、發公告（R）。<b>導師、領域召集人</b>要先問教學進度，<b>學務主任</b>要先核對活動時間有無衝突（C）；<b>學生、家長會</b>定案後告知即可（I）。若學校已授權教務處決定，教務主任也可兼 A。"},
+ {a:["A","R","R","C","C","C","I"],why:"計畫以學校名義申請，最後由<b>校長</b>扛結果（A）；<b>教務主任與圖書館主任</b>一起寫計畫、推動（R）。<b>國文科老師</b>是主要執行夥伴，<b>總務</b>管場地採購、<b>會計</b>管經費編列，都要事先諮詢（C）；<b>學生</b>是受益者，事後告知活動（I）。"},
+ {a:["R","A","C","I","C","C","I"],why:"學生衝突的後續處理由<b>學務主任</b>當責（A）；<b>導師</b>第一線關懷、聯繫（R）。<b>輔導老師</b>評估情緒，<b>雙方家長與當事學生</b>的想法都要在決定處置前聽到（C）。<b>校長</b>掌握狀況即可（I，若事件升高再介入）；<b>校護</b>若無人受傷，事後告知（I）。"},
+ {a:["A","R","R","C","C","C","C"],why:"校慶形式大改，<b>校長</b>當責（A）；<b>學務主任</b>規劃活動、<b>總務主任</b>負責場地與安全（R）。市集牽涉社區，<b>里長、家長會、導師、學生自治會</b>都會參與擺攤，事先諮詢才會變成「我們的」市集（C）。"},
+ {a:["A","R","C","C","I","I","C"],why:"教學平台屬教務業務，<b>教務主任</b>當責（A）；<b>資訊組長</b>建置、辦研習（R）。<b>各科老師</b>是使用者，一定要事先試用、給意見；<b>校長</b>關心方向與經費、<b>總務主任</b>管設備採購（C）。<b>學生、家長</b>上線前告知使用方式（I）。"},
+ {a:["A","C","C","R","C","I","I"],why:"作息屬生活教育，<b>學務主任</b>當責（A）；<b>衛生組長</b>重排打掃區域與時間（R）。<b>導師、學生</b>最直接受影響，<b>午餐廠商</b>的配送時間也會被牽動，都要事先諮詢（C）。<b>校長、家長會</b>定案後告知（I）。"},
+ {a:["A","R","R","R","R","I","I"],why:"人事配置由<b>校長</b>當責（A）；四位<b>主任</b>負責交接與新職務（R），但別忘了他們也要在決定前被問到意願與專長，這是 R 也需要被諮詢的時刻。<b>各處室組長、教師會</b>定案後告知（I）。"},
+ {a:["A","R","C","C","C","I","I"],why:"以學校名義申請，<b>校長</b>當責（A）；<b>教務主任</b>統籌課程規劃與申請書（R）。<b>課發會委員</b>要審議、<b>授課教師</b>要真的去教、<b>家長會</b>關心孩子學什麼，都要事先諮詢（C）。<b>教育處</b>是審核單位、<b>學生</b>是學習者，送件與結果確定後告知（I）。"}
+];
 const RCYCLE=["","A","R","C","I"],RNAME={A:"當責",R:"負責執行",C:"事先諮詢",I:"事後告知"};
 RENDER.arci=el=>{
   let sc=0,roles={},timer=null;
@@ -784,16 +795,29 @@ RENDER.arci=el=>{
   <h3 style="margin-top:16px">② 幫利益關係人分角色</h3>
   <p class="small muted" style="margin:2px 0 8px">點一下切換：<b style="color:#ff8f7a">A</b> 當責（最終扛結果，建議只有一位）・<b style="color:#7fb1e6">R</b> 負責執行・<b style="color:#5fb38f">C</b> 事先諮詢・<b style="color:#a989d6">I</b> 事後告知</p>
   <div class="stk" id="stk"></div><p class="small" id="tip" style="margin:8px 0 0"></p>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" id="ansBtn">🤖 看 AI 判讀（參考答案）</button></div>
+  <div id="ans" class="hidden" style="margin-top:10px"></div>
   <h3 style="margin-top:16px">③ 角色互換 30 秒</h3>
   <div class="row"><button class="btn alt" id="draw">🎭 抽一個角色</button></div>
   <div id="role" class="hidden" style="margin-top:12px"></div>
   <p class="src">ARCI 字母採通用解釋（Accountable、Responsible、Consulted、Informed），講義原文未逐字母定義。</p>`;
   function stk(){const x=ARCI_SC[sc];
     $("#stk",el).innerHTML=x.p.map(([e,n],i)=>`<button data-i="${i}" data-r="${roles[i]||""}"><span class="r">${roles[i]||"?"}</span>${e} ${n}<br><span class="small muted">${roles[i]?RNAME[roles[i]]:"點我分配"}</span></button>`).join("");
-    $$("#stk button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;roles[i]=RCYCLE[(RCYCLE.indexOf(roles[i]||"")+1)%RCYCLE.length];if(!roles[i])delete roles[i];stk()});
+    $$("#stk button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;roles[i]=RCYCLE[(RCYCLE.indexOf(roles[i]||"")+1)%RCYCLE.length];if(!roles[i])delete roles[i];stk();const an=$("#ans",el);if(an&&!an.classList.contains("hidden"))ans()});
     const a=Object.values(roles).filter(r=>r==="A").length,c=Object.values(roles).filter(r=>r==="C").length;
     $("#tip",el).innerHTML=a>1?"🤔 有 "+a+" 位當責（A），當責的人太多，常常變成沒人扛，要不要只留一位？":a===1&&c>0?"👍 很好！有一位當責，也想到誰需要事先被諮詢。這就是把「我的事」變成「我們的事」。":a===1?"🙂 有當責了。想想看：誰需要「事先」被問到，免得事後才知道？":"✋ 先找出最終扛結果的那一位（A）。"}
-  $$("#scs .opt",el).forEach(b=>b.onclick=()=>{$$("#scs .opt",el).forEach(z=>z.classList.remove("on"));b.classList.add("on");sc=+b.dataset.i;roles={};stk();$("#role",el).classList.add("hidden");clearInterval(timer)});
+  const ANSLBL="🤖 看 AI 判讀（參考答案）";
+  function ans(){const x=ARCI_SC[sc],k=ARCI_KEY[sc];if(!k)return;let same=0,done=0;
+    const rows=x.p.map(([e,n],i)=>{const u=roles[i]||"",s=k.a[i];if(u)done++;const ok=u===s;if(ok)same++;
+      return `<tr style="border-top:1px solid #f0e4da"><td style="padding:5px 2px">${e} ${n}</td><td style="text-align:center">${u?`<b>${u}</b>`:'<span class="muted">—</span>'}</td><td style="text-align:center"><b>${s}</b> <span class="small muted">${RNAME[s]}</span></td><td style="text-align:center">${!u?"":ok?"✅":"🔁"}</td></tr>`}).join("");
+    const diff=x.p.map(([e,n],i)=>roles[i]&&roles[i]!==k.a[i]?`${n}（你：${roles[i]}／參考：${k.a[i]}）`:"").filter(Boolean);
+    $("#ans",el).innerHTML=`<div style="background:#fffaf4;border:1px solid #f0e4da;border-radius:16px;padding:14px"><h3 style="margin:0 0 6px">🤖 AI 判讀（ARCI 參考答案）</h3>
+      <p class="small" style="margin:0 0 8px">${done?`你分配了 ${done} 位，其中 <b>${same}</b> 位和參考答案相同。`:"你還沒分配，可以先看參考答案，再回頭試試看。"}${diff.length?"<br>不同處："+diff.join("、")+"。":done===x.p.length?"<br>全部相同，很有默契！":""}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr class="small muted"><td>角色</td><td style="text-align:center">你的</td><td style="text-align:center">參考</td><td></td></tr>${rows}</table>
+      <p style="margin:10px 0 4px">💡 ${k.why}</p>
+      <p class="small muted" style="margin:6px 0 0">判讀原則：A 只有一位、最終扛結果；R 實際動手做；C 在決定「之前」要被問到；I 在決定「之後」要被告知。參考答案依一般學校分工推論，各校授權不同；差異處正是對話的好題材：你為什麼這樣分？</p></div>`}
+  $("#ansBtn",el).onclick=()=>{const a=$("#ans",el);if(a.classList.contains("hidden")){ans();a.classList.remove("hidden");$("#ansBtn",el).textContent="🙈 收起參考答案";a.scrollIntoView({behavior:"smooth",block:"nearest"})}else{a.classList.add("hidden");$("#ansBtn",el).textContent=ANSLBL}};
+  $$("#scs .opt",el).forEach(b=>b.onclick=()=>{$$("#scs .opt",el).forEach(z=>z.classList.remove("on"));b.classList.add("on");sc=+b.dataset.i;roles={};stk();$("#ans",el).classList.add("hidden");$("#ansBtn",el).textContent=ANSLBL;$("#role",el).classList.add("hidden");clearInterval(timer)});
   $("#draw",el).onclick=()=>{clearInterval(timer);const x=ARCI_SC[sc];const i=Math.floor(Math.random()*x.p.length);const [e,n]=x.p[i];const r=roles[i];
     const prompt=r==="C"?"我希望在決定之前就被問到，因為…":r==="I"?"就算不用參與決定，我也希望在＿＿之前被告知，因為…":r==="A"?"最後結果是我要扛的，我最擔心的是…":r==="R"?"要我去執行，我最需要的支援是…":"這件事跟我有關，我最在意的是…";
     $("#role",el).classList.remove("hidden");
