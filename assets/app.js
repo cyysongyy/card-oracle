@@ -258,9 +258,11 @@
   // QR：內嵌 SVG，固定指向正式網址
   var SITE = window.SITE_URL || pageUrl();
   var shareId = "";
-  function curSvg() { return (shareId && window.QR_DECKS && window.QR_DECKS[shareId]) || window.QR_SVG_SITE; }
-  function curUrl() { return shareId ? SITE + "?deck=" + shareId : SITE; }
-  function curName() { return shareId ? DECKS[shareId].name : "心象牌卡"; }
+  // 分項（不是牌組）：選單中可選，選到時分享連結與 QR 指向分項網址
+  var SUBS = { o3: { name: "O3 暖身小站", emoji: "☕", path: "o3/", tip: "一對一談話開場，選一個 check-in 活動", svg: function () { return window.QR_SVG_O3; } } };
+  function curSvg() { if (SUBS[shareId]) return SUBS[shareId].svg() || window.QR_SVG_SITE; return (shareId && window.QR_DECKS && window.QR_DECKS[shareId]) || window.QR_SVG_SITE; }
+  function curUrl() { if (SUBS[shareId]) return SITE + SUBS[shareId].path; return shareId ? SITE + "?deck=" + shareId : SITE; }
+  function curName() { if (SUBS[shareId]) return SUBS[shareId].name; return shareId ? DECKS[shareId].name : "心象牌卡"; }
   function qrPng(cb) {
     var img = new Image();
     img.onload = function () {
@@ -277,12 +279,15 @@
   function printQR() {
     var w = window.open("", "_blank");
     if (!w) { toast("請允許彈出視窗再列印"); return; }
-    w.document.write('<title>心象牌卡 QR</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>🎴 ' + curName() + '</h1><p>手機掃描 QR Code，憑直覺抽一張牌</p><div style="width:340px;margin:20px auto">' + curSvg() + '</div><p>' + curUrl() + '</p><script>setTimeout(function(){print()},300)<\/script>');
+    w.document.write('<title>心象牌卡 QR</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>🎴 ' + curName() + '</h1><p>' + (SUBS[shareId] ? "手機掃描 QR Code，" + SUBS[shareId].tip : "手機掃描 QR Code，憑直覺抽一張牌") + '</p><div style="width:340px;margin:20px auto">' + curSvg() + '</div><p>' + curUrl() + '</p><script>setTimeout(function(){print()},300)<\/script>');
     w.document.close();
   }
   window.QR_SVG_SITE = window.QR_SVG;
   function refreshShare() {
     $("qrhome").innerHTML = curSvg() || ""; $("qrbox").innerHTML = curSvg() || ""; $("siteurl").textContent = curUrl();
+    var sub = SUBS[shareId], go = $("btnGoSub");
+    if (go) { go.hidden = !sub; if (sub) go.textContent = sub.emoji + " 進入" + sub.name + " ›"; }
+    var qh = document.querySelector("#qrm h2"); if (qh) qh.textContent = "📱 掃描進入" + (sub ? sub.name : "心象牌卡");
   }
   (function () {
     var sel = $("sharePick"); if (!sel) return;
@@ -292,10 +297,13 @@
       g[1].forEach(function (id) { if (id === "mix" || !DECKS[id]) return; var op = document.createElement("option"); op.value = id; op.textContent = DECKS[id].emoji + " " + DECKS[id].name; og.appendChild(op); });
       if (og.children.length) sel.appendChild(og);
     });
+    var sg = document.createElement("optgroup"); sg.label = "領導／O3";
+    Object.keys(SUBS).forEach(function (k) { var op = document.createElement("option"); op.value = k; op.textContent = SUBS[k].emoji + " " + SUBS[k].name; sg.appendChild(op); });
+    sel.appendChild(sg);
     var mo = document.createElement("option"); mo.value = "mix"; mo.textContent = "🎲 綜合（所有牌組）"; sel.appendChild(mo);
     sel.onchange = function () {
       var v = sel.value; shareId = (v === "mix") ? "" : v;
-      if (v) { state.deck = v; reset(); }
+      if (v && !SUBS[v]) { state.deck = v; reset(); }
       refreshShare();
     };
   })();
@@ -304,6 +312,7 @@
     var u = curUrl();
     if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("已複製連結"); }, function () { toast(u); }); else toast(u);
   };
+  if ($("btnGoSub")) $("btnGoSub").onclick = function () { if (SUBS[shareId]) location.href = SUBS[shareId].path; };
   $("btnQR").onclick = function () { $("qrurl").textContent = curUrl(); $("qrm").hidden = false; };
   $("closeQR").onclick = function () { $("qrm").hidden = true; };
   $("btnQRdl").onclick = downloadQR; $("btnQRdl2").onclick = downloadQR;

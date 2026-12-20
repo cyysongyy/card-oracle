@@ -143,6 +143,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fon
 .qrtxt span{word-break:break-all;font-size:12px}
 .qracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .qracts button{padding:4px 10px;font-size:12.5px}
+.qracts button[hidden]{display:none}
 @media(max-width:380px){.qrhome{flex-direction:column;text-align:center}.qracts{justify-content:center}}
 
 /* ===== v4：立體化 ===== */
