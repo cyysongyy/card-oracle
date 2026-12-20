@@ -151,6 +151,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fon
 .qrtxt span{word-break:break-all;font-size:12px}
 .qracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .qracts button{padding:4px 10px;font-size:12.5px}
+.qracts button[hidden]{display:none}
 @media(max-width:380px){.qrhome{flex-direction:column;text-align:center}.qracts{justify-content:center}}
 
 /* ===== v4：立體化 ===== */
@@ -283,7 +284,7 @@ body.solo .sublinks{display:none!important}
       <b>📱 掃描 QR Code，立即進入</b>
       <span id="siteurl"></span>
       <label class="sharepick">選擇牌組／分享：<select id="sharePick"></select></label>
-      <div class="qracts"><button id="btnCopyLink">複製連結</button><button id="btnQRdl2">下載 QR 圖片</button><button id="btnQRprint2">列印海報</button></div>
+      <div class="qracts"><button id="btnGoSub" class="pri" hidden>進入</button><button id="btnCopyLink">複製連結</button><button id="btnQRdl2">下載 QR 圖片</button><button id="btnQRprint2">列印海報</button></div>
     </div>
   </section>
   <nav id="decks" class="tabs" aria-label="牌組"></nav>
@@ -312,7 +313,7 @@ body.solo .sublinks{display:none!important}
 
 <footer>
   <p>本牌卡為自我覺察與反思的輔助工具，屬「投射式」趣味與對話引導，<b>並非心理診斷或專業評估</b>。<br>
-  <span id="count"></span>想新增牌組？見 README。<br><small style="opacity:.6">版本 v21（新增 O3 暖身小站）</small><br>插圖：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>（CC-BY 4.0）。<br>照片：取自<a href="https://zh.wikipedia.org" target="_blank" rel="noopener">維基百科</a>／維基共享資源，各圖依原作者授權（點開維基條目可查）。</p>
+  <span id="count"></span>想新增牌組？見 README。<br><small style="opacity:.6">版本 v22（O3 暖身小站加入「選擇牌組／分享」選單）</small><br>插圖：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>（CC-BY 4.0）。<br>照片：取自<a href="https://zh.wikipedia.org" target="_blank" rel="noopener">維基百科</a>／維基共享資源，各圖依原作者授權（點開維基條目可查）。</p>
 </footer>
 
 <div id="modal" class="modal" hidden>
@@ -2184,6 +2185,8 @@ window.TWSVG={"1f198":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 3
 /* 網站 QR Code（內嵌 SVG，不需外部套件）；網址變更時請重新產生 */
 window.SITE_URL="https://cyysongyy.github.io/card-oracle/";
 window.QR_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h33v33h-33z\"/><path class=\"qrline\" stroke=\"#2b2a33\" d=\"M2 2.5h7m1 0h1m1 0h1m1 0h3m2 0h1m4 0h7m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h1m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m3 0h1m4 0h1m-21 1h1m1 0h1m3 0h2m1 0h2m4 0h1m2 0h2m3 0h1m2 0h1m1 0h1m-28 1h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m1 0h2m3 0h2m-25 1h4m1 0h1m2 0h2m1 0h1m3 0h1m5 0h2m1 0h1m-28 1h2m5 0h2m2 0h1m1 0h3m4 0h2m2 0h1m-25 1h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h2m1 0h1m1 0h1m1 0h2m3 0h2m1 0h3m1 0h2m1 0h2m3 0h2m-29 1h2m3 0h3m1 0h1m1 0h2m2 0h1m1 0h3m4 0h1m3 0h1m-28 1h1m1 0h1m5 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-23 1h1m1 0h6m3 0h2m1 0h1m2 0h2m1 0h1m5 0h1m-26 1h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m2 0h3m-29 1h3m1 0h1m1 0h2m1 0h2m1 0h5m2 0h2m1 0h1m1 0h2m2 0h1m-24 1h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h5m1 0h1m-25 1h2m3 0h5m1 0h1m1 0h4m1 0h1m1 0h6m1 0h1m-20 1h2m1 0h1m1 0h1m1 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h2m1 0h1m3 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h4m1 0h1m3 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m2 0h2m-29 1h1m5 0h1m5 0h1m1 0h1m3 0h3m1 0h4m-26 1h7m1 0h9m3 0h1m1 0h4m2 0h1\"/></svg>";
+/* O3 暖身小站分項 QR（指向 o3/） */
+window.QR_SVG_O3="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\" shape-rendering=\"crispEdges\" class=\"segno\"><path class=\"qrline\" stroke=\"#3d3340\" d=\"M2 2.5h7m2 0h1m3 0h1m4 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m2 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m4 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m1 0h2m2 0h3m3 0h1m-24 1h1m1 0h4m1 0h5m3 0h2m1 0h2m3 0h3m1 0h2m1 0h1m-32 1h1m1 0h2m5 0h2m1 0h3m4 0h1m1 0h3m4 0h3m-30 1h4m1 0h3m1 0h2m1 0h2m1 0h3m2 0h3m2 0h1m1 0h5m-31 1h4m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-32 1h2m3 0h4m1 0h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m-27 1h2m1 0h1m3 0h1m2 0h2m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m-26 1h1m1 0h3m2 0h1m2 0h2m4 0h3m3 0h1m1 0h1m1 0h3m-31 1h2m5 0h3m1 0h9m3 0h3m2 0h3m1 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m1 0h2m1 0h2m1 0h5m-29 1h3m3 0h1m1 0h2m3 0h1m3 0h3m5 0h1m1 0h1m1 0h1m1 0h1m-32 1h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m1 0h4m-32 1h1m2 0h2m1 0h2m2 0h1m2 0h1m2 0h2m3 0h1m1 0h3m1 0h4m-32 1h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-32 1h4m4 0h1m1 0h1m4 0h1m1 0h1m1 0h5m3 0h3m-30 1h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m-33 1h1m1 0h2m1 0h1m2 0h1m4 0h2m1 0h4m5 0h2m1 0h5m-33 1h3m1 0h1m1 0h1m3 0h2m1 0h2m2 0h4m3 0h6m1 0h1m-24 1h1m3 0h1m1 0h1m1 0h3m2 0h4m3 0h1m1 0h2m-32 1h7m6 0h1m1 0h2m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m1 0h2m3 0h2m3 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h4m4 0h1m2 0h1m2 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h1m1 0h1m1 0h3m3 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m6 0h1m4 0h6m-33 1h7m3 0h1m1 0h1m1 0h1m2 0h2m3 0h3m2 0h2\"/></svg>";
 
 </script>
 <script>
@@ -2452,9 +2455,11 @@ window.QR_DECKS={"animals": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\
   // QR：內嵌 SVG，固定指向正式網址
   var SITE = window.SITE_URL || pageUrl();
   var shareId = "";
-  function curSvg() { return (shareId && window.QR_DECKS && window.QR_DECKS[shareId]) || window.QR_SVG_SITE; }
-  function curUrl() { return shareId ? SITE + "?deck=" + shareId : SITE; }
-  function curName() { return shareId ? DECKS[shareId].name : "心象牌卡"; }
+  // 分項（不是牌組）：選單中可選，選到時分享連結與 QR 指向分項網址
+  var SUBS = { o3: { name: "O3 暖身小站", emoji: "☕", path: "o3/", tip: "一對一談話開場，選一個 check-in 活動", svg: function () { return window.QR_SVG_O3; } } };
+  function curSvg() { if (SUBS[shareId]) return SUBS[shareId].svg() || window.QR_SVG_SITE; return (shareId && window.QR_DECKS && window.QR_DECKS[shareId]) || window.QR_SVG_SITE; }
+  function curUrl() { if (SUBS[shareId]) return SITE + SUBS[shareId].path; return shareId ? SITE + "?deck=" + shareId : SITE; }
+  function curName() { if (SUBS[shareId]) return SUBS[shareId].name; return shareId ? DECKS[shareId].name : "心象牌卡"; }
   function qrPng(cb) {
     var img = new Image();
     img.onload = function () {
@@ -2471,12 +2476,15 @@ window.QR_DECKS={"animals": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\
   function printQR() {
     var w = window.open("", "_blank");
     if (!w) { toast("請允許彈出視窗再列印"); return; }
-    w.document.write('<title>心象牌卡 QR</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>🎴 ' + curName() + '</h1><p>手機掃描 QR Code，憑直覺抽一張牌</p><div style="width:340px;margin:20px auto">' + curSvg() + '</div><p>' + curUrl() + '</p><script>setTimeout(function(){print()},300)<\/script>');
+    w.document.write('<title>心象牌卡 QR</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>🎴 ' + curName() + '</h1><p>' + (SUBS[shareId] ? "手機掃描 QR Code，" + SUBS[shareId].tip : "手機掃描 QR Code，憑直覺抽一張牌") + '</p><div style="width:340px;margin:20px auto">' + curSvg() + '</div><p>' + curUrl() + '</p><script>setTimeout(function(){print()},300)<\/script>');
     w.document.close();
   }
   window.QR_SVG_SITE = window.QR_SVG;
   function refreshShare() {
     $("qrhome").innerHTML = curSvg() || ""; $("qrbox").innerHTML = curSvg() || ""; $("siteurl").textContent = curUrl();
+    var sub = SUBS[shareId], go = $("btnGoSub");
+    if (go) { go.hidden = !sub; if (sub) go.textContent = sub.emoji + " 進入" + sub.name + " ›"; }
+    var qh = document.querySelector("#qrm h2"); if (qh) qh.textContent = "📱 掃描進入" + (sub ? sub.name : "心象牌卡");
   }
   (function () {
     var sel = $("sharePick"); if (!sel) return;
@@ -2486,10 +2494,13 @@ window.QR_DECKS={"animals": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\
       g[1].forEach(function (id) { if (id === "mix" || !DECKS[id]) return; var op = document.createElement("option"); op.value = id; op.textContent = DECKS[id].emoji + " " + DECKS[id].name; og.appendChild(op); });
       if (og.children.length) sel.appendChild(og);
     });
+    var sg = document.createElement("optgroup"); sg.label = "領導／O3";
+    Object.keys(SUBS).forEach(function (k) { var op = document.createElement("option"); op.value = k; op.textContent = SUBS[k].emoji + " " + SUBS[k].name; sg.appendChild(op); });
+    sel.appendChild(sg);
     var mo = document.createElement("option"); mo.value = "mix"; mo.textContent = "🎲 綜合（所有牌組）"; sel.appendChild(mo);
     sel.onchange = function () {
       var v = sel.value; shareId = (v === "mix") ? "" : v;
-      if (v) { state.deck = v; reset(); }
+      if (v && !SUBS[v]) { state.deck = v; reset(); }
       refreshShare();
     };
   })();
@@ -2498,6 +2509,7 @@ window.QR_DECKS={"animals": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\
     var u = curUrl();
     if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("已複製連結"); }, function () { toast(u); }); else toast(u);
   };
+  if ($("btnGoSub")) $("btnGoSub").onclick = function () { if (SUBS[shareId]) location.href = SUBS[shareId].path; };
   $("btnQR").onclick = function () { $("qrurl").textContent = curUrl(); $("qrm").hidden = false; };
   $("closeQR").onclick = function () { $("qrm").hidden = true; };
   $("btnQRdl").onclick = downloadQR; $("btnQRdl2").onclick = downloadQR;
