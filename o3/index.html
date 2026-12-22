@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 <style>
 :root{
-  --bg:#fff8f0;--card:#ffffff;--ink:#3d3340;--mute:#857a86;--line:#f0e4da;
+  --bg:#fff8f0;--card:#ffffff;--ink:#3d3340;--mute:#6b606d;--line:#f0e4da;
   --peach:#ffb4a2;--peach2:#ffd8cc;--mint:#b8e6d2;--mint2:#e2f5ec;--sky:#a9d3ff;--sky2:#e1efff;
   --lav:#d4c1ec;--lav2:#efe7f9;--butter:#ffe3a1;--butter2:#fff4d6;--rose:#ffc6d9;--rose2:#ffe8f0;
   --sage:#c8dcb2;--sage2:#eef5e6;--coral:#ff8f7a;--ok:#2f9e6b;--bad:#e0605a;
@@ -46,8 +46,8 @@ h1,h2,h3{line-height:1.3;margin:0}
 /* hero */
 .hero{background:linear-gradient(135deg,var(--peach2),var(--butter2) 55%,var(--mint2));border-radius:28px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero h2{font-size:1.5rem;margin-bottom:6px}
-.hero .deco{position:absolute;right:-6px;top:-6px;font-size:4.2rem;opacity:.9;transform:rotate(12deg)}
-.hero p{margin:0 0 14px;max-width:30em}
+.hero .deco{position:absolute;right:-8px;top:-14px;font-size:3.2rem;opacity:.9;transform:rotate(12deg)}
+.hero p{margin:0 0 14px;max-width:30em;position:relative}
 .flow{display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem}
 .flow span{background:#fff9;border-radius:999px;padding:3px 10px}
 .bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
@@ -179,10 +179,10 @@ mark{background:#ffd9d0;border-radius:4px;padding:0 2px}
 .stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .stk button{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;transition:all .15s}
 .stk button .r{display:inline-block;min-width:1.7em;text-align:center;border-radius:8px;font-weight:800;margin-right:6px;background:var(--bg)}
-.stk button[data-r="A"]{border-color:#ff8f7a;background:#fff1ee}.stk button[data-r="A"] .r{background:#ff8f7a;color:#fff}
-.stk button[data-r="R"]{border-color:#7fb1e6;background:#eef6ff}.stk button[data-r="R"] .r{background:#7fb1e6;color:#fff}
-.stk button[data-r="C"]{border-color:#8dc7ad;background:#eefaf4}.stk button[data-r="C"] .r{background:#5fb38f;color:#fff}
-.stk button[data-r="I"]{border-color:#c3a8e6;background:#f6f0fd}.stk button[data-r="I"] .r{background:#a989d6;color:#fff}
+.stk button[data-r="A"]{border-color:#ff8f7a;background:#fff1ee}.stk button[data-r="A"] .r{background:#b8422c;color:#fff}
+.stk button[data-r="R"]{border-color:#7fb1e6;background:#eef6ff}.stk button[data-r="R"] .r{background:#2a66a5;color:#fff}
+.stk button[data-r="C"]{border-color:#8dc7ad;background:#eefaf4}.stk button[data-r="C"] .r{background:#23704f;color:#fff}
+.stk button[data-r="I"]{border-color:#c3a8e6;background:#f6f0fd}.stk button[data-r="I"] .r{background:#7048ab;color:#fff}
 .ring{width:170px;height:170px;margin:10px auto;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800}
@@ -241,6 +241,26 @@ mark{background:#ffd9d0;border-radius:4px;padding:0 2px}
 .top h1,.top .home{white-space:nowrap}
 @media(max-width:430px){.top{gap:6px}.top .oracle .t{display:none}.top .home{padding:7px 10px;font-size:.85rem}.top h1{font-size:1.08rem}.logo{font-size:1.6rem}}
 .qrm .url{word-break:break-all;font-size:.8rem;color:var(--mute)}
+button:focus-visible,a:focus-visible,summary:focus-visible,[role=button]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b5553f;outline-offset:2px}
+h2:focus{outline:none}
+.top .home,.opt,.layers button,.chip:is(button),.btn,.topic{min-height:44px}
+.top a.home{display:inline-flex;align-items:center}
+.top .qrb,.top a.home{min-width:44px;justify-content:center}
+@media(max-width:360px){.wheelwrap{zoom:.88}.top .logo{display:none}.top .home{padding:7px 9px}}
+.acthead{padding:14px 18px}.acthead+.card,.card.slim{margin:10px 0}.acthead+.card{padding:14px}
+.timer button{width:44px;height:44px}
+.card.slim{padding:10px}
+summary{cursor:pointer;min-height:44px}
+.fold>summary{display:flex;align-items:center;font-weight:700}
+.fold>summary::after,.lens>summary::after{content:"▾";margin-left:auto;padding-left:8px}
+.fold[open]>summary::after,.lens[open]>summary::after{content:"▴"}
+.fold>summary::-webkit-details-marker,.lens>summary::-webkit-details-marker{display:none}
+.lens>summary{display:flex;flex-wrap:wrap;align-items:center}
+.lens>summary .lab{flex:0 0 100%}
+.lens>summary .mind{flex:1}
+.sheet{position:relative}
+.sheet .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--shadow);z-index:1}
+.takecard{background:var(--butter2);border-radius:16px;padding:12px 14px;margin:12px 0 8px;overflow-wrap:anywhere;user-select:text}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -253,7 +273,7 @@ mark{background:#ffd9d0;border-radius:4px;padding:0 2px}
     <button class="home qrb" id="qrBtn" onclick="openQR()" aria-label="QR Code">📱</button>
     <a class="home oracle" href="../" title="回心象牌卡" aria-label="回心象牌卡">🎴<span class="t"> 心象牌卡</span></a>
   </header>
-  <main id="app" aria-live="polite"></main>
+  <main id="app"></main>
   <div class="qrm hidden" id="qrm" onclick="if(event.target===this)closeQR()"><div class="card"><h3>📱 掃描進入 O3 暖身小站</h3><div class="qrsvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#3d3340" d="M2 2.5h7m2 0h1m3 0h1m4 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m2 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m4 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m1 0h2m2 0h3m3 0h1m-24 1h1m1 0h4m1 0h5m3 0h2m1 0h2m3 0h3m1 0h2m1 0h1m-32 1h1m1 0h2m5 0h2m1 0h3m4 0h1m1 0h3m4 0h3m-30 1h4m1 0h3m1 0h2m1 0h2m1 0h3m2 0h3m2 0h1m1 0h5m-31 1h4m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-32 1h2m3 0h4m1 0h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m-27 1h2m1 0h1m3 0h1m2 0h2m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m-26 1h1m1 0h3m2 0h1m2 0h2m4 0h3m3 0h1m1 0h1m1 0h3m-31 1h2m5 0h3m1 0h9m3 0h3m2 0h3m1 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m1 0h2m1 0h2m1 0h5m-29 1h3m3 0h1m1 0h2m3 0h1m3 0h3m5 0h1m1 0h1m1 0h1m1 0h1m-32 1h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m1 0h4m-32 1h1m2 0h2m1 0h2m2 0h1m2 0h1m2 0h2m3 0h1m1 0h3m1 0h4m-32 1h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-32 1h4m4 0h1m1 0h1m4 0h1m1 0h1m1 0h5m3 0h3m-30 1h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m-33 1h1m1 0h2m1 0h1m2 0h1m4 0h2m1 0h4m5 0h2m1 0h5m-33 1h3m1 0h1m1 0h1m3 0h2m1 0h2m2 0h4m3 0h6m1 0h1m-24 1h1m3 0h1m1 0h1m1 0h3m2 0h4m3 0h1m1 0h2m-32 1h7m6 0h1m1 0h2m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m1 0h2m3 0h2m3 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h4m4 0h1m2 0h1m2 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h1m1 0h1m1 0h3m3 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m6 0h1m4 0h6m-33 1h7m3 0h1m1 0h1m1 0h1m2 0h2m3 0h3m2 0h2"/></svg>
 </div><p class="url">https://cyysongyy.github.io/card-oracle/o3/</p><button class="btn" onclick="closeQR()">關閉</button></div></div>
   <div class="footer">內容整理自雲菁計畫「發展團隊」課程材料｜<a href="../">🎴 回心象牌卡</a></div>
@@ -275,7 +295,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem("o3_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("o3_"+k,JSON.stringify(v))}catch(e){}}};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
 function confetti(n=40,set=["🌸","✨","🎉","💛","🌼","⭐","🍀"]){
   for(let i=0;i<n;i++){const s=document.createElement("span");s.className="conf";s.textContent=pick(set);
     s.style.left=Math.random()*100+"vw";s.style.animationDuration=(1.8+Math.random()*1.8)+"s";s.style.animationDelay=Math.random()*.4+"s";
@@ -285,11 +305,11 @@ let actx;
 function chime(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[660,880,1046].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.0001,actx.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+i*.18+.6);o.connect(g).connect(actx.destination);o.start(actx.currentTime+i*.18);o.stop(actx.currentTime+i*.18+.7)})}catch(e){}}
 
 /* ---------- timer ---------- */
-const T={total:180,left:180,run:false,id:null};
+const T={total:180,left:180,run:false,id:null,end:0};
 function tSet(sec){T.total=T.left=sec;tStop();tDraw()}
 function tDraw(){const m=Math.floor(T.left/60),s=T.left%60;$("#tText").textContent=m+":"+String(s).padStart(2,"0");$("#tBar").style.width=(100-T.left/T.total*100)+"%";$("#tPlay").textContent=T.run?"⏸️":"▶️"}
 function tStop(){T.run=false;clearInterval(T.id);tDraw()}
-function tStart(){if(T.left<=0)T.left=T.total;T.run=true;clearInterval(T.id);T.id=setInterval(()=>{T.left--;if(T.left<=0){T.left=0;tStop();chime();navigator.vibrate&&navigator.vibrate([200,100,200]);$("#timer").classList.add("ding");setTimeout(()=>$("#timer").classList.remove("ding"),1600)}tDraw()},1000);tDraw()}
+function tStart(){if(T.left<=0)T.left=T.total;T.run=true;T.end=Date.now()+T.left*1000;clearInterval(T.id);T.id=setInterval(()=>{T.left=Math.ceil((T.end-Date.now())/1000);if(T.left<=0){T.left=0;tStop();chime();navigator.vibrate&&navigator.vibrate([200,100,200]);$("#timer").classList.add("ding");setTimeout(()=>$("#timer").classList.remove("ding"),1600)}tDraw()},250);tDraw()}
 $("#tPlay").onclick=()=>T.run?tStop():tStart();
 $("#tReset").onclick=()=>{T.left=T.total;tStop()};
 
@@ -456,11 +476,13 @@ function openQR(){document.getElementById("qrm").classList.remove("hidden")}
 function closeQR(){document.getElementById("qrm").classList.add("hidden")}
 function go(h){location.hash=h?"#"+h:"#";}
 window.addEventListener("hashchange",render);
-function render(){
+function render(ev){
+  closeModal();
   const id=location.hash.replace("#","");
   window.scrollTo({top:0});
   $("#homeBtn").classList.toggle("hidden",!id);
   if(BY[id]) renderAct(BY[id]); else renderHome();
+  if(ev){const h=$("#app h2");h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 function doneToday(){const d=store.get("done",{});return d[today()]||[]}
 function markDone(id){const d=store.get("done",{});const t=d[today()]||[];if(!t.includes(id))t.push(id);store.set("done",{[today()]:t})}
@@ -476,6 +498,7 @@ function renderHome(){
     <p>每個活動 3–5 分鐘，不只暖身，也練一種領導者的思考方式：先讀懂再介入、情緒是資訊、好奇代替判斷、從我到我們。</p>
     <div class="flow"><span>☕ 暖身（這裡）</span><span>→ 💬 今天的主題</span><span>→ 🌟 收尾與下一步</span></div>
   </section>
+  ${promiseCard()}
   <div class="bigbtns">
     <button class="bigbtn rand" onclick="openRandom()"><span class="em">🎲</span><b>隨機抽一個</b><span class="small muted">交給緣分</span></button>
     <button class="bigbtn rec" onclick="openRecommend()"><span class="em">🧭</span><b>依今日主題推薦</b><span class="small muted">幫你選先備活動</span></button>
@@ -496,14 +519,18 @@ function renderHome(){
     <ul class="steps">
       <li>底部的計時器可以開始、暫停；時間到會輕輕響一聲。</li>
       <li>活動是暖身，不是考試，對方想跳過就跳過。</li>
-      <li>資料只存在這台裝置的瀏覽器裡，不會上傳。</li>
+      <li>資料只存在這台裝置的瀏覽器裡，不會上傳。共用裝置時，請別寫同仁的真實姓名。</li>
     </ul>
   </div>`;
+  bindPromise();
 }
 
 /* ---------- random & recommend ---------- */
-function closeModal(){const m=$(".modal");m&&m.remove()}
-function modal(html){closeModal();const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="sheet">${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m);return m}
+let modalFrom=null;
+const behind=v=>$$(".wrap,#timer").forEach(x=>x.inert=v);
+function closeModal(){const m=$(".modal");if(!m)return;m.remove();behind(false);if(modalFrom&&modalFrom.isConnected)modalFrom.focus({preventScroll:true})}
+function modal(html){closeModal();modalFrom=document.activeElement;const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" aria-label="關閉">✕</button>${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};$(".x",m).onclick=closeModal;document.body.appendChild(m);behind(true);$(".x",m).focus({preventScroll:true});return m}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;closeModal();const q=$("#qrm");q&&q.classList.add("hidden")});
 function openRandom(){
   const m=modal(`<h2 class="center">🎲 今天抽到…</h2><div class="slot-machine" id="slot">❔</div><p class="center" id="slotName">&nbsp;</p>
     <div class="row" style="justify-content:center"><button class="btn ghost" onclick="openRandom()">再抽一次</button><button class="btn" id="slotGo" disabled>開始這個活動</button></div>`);
@@ -526,6 +553,26 @@ function openRecommend(sel){
   });
 }
 
+/* ---------- 帶走小卡與「上次說好的一件事」 ---------- */
+const DRAFT={};/* 只留在記憶體：切換活動不會消失，關掉頁面就清空 */
+function takeaway(a,[see,mean,act]){
+  if(!see&&!mean&&!act){$("#take").innerHTML=`<p class="small muted">💡 上面「從事實到意義到行動」寫一句，再按一次完成，就會變成可以複製的小卡。</p>`;return}
+  if(act)store.set("promise",{date:today(),id:a.id,text:act});
+  const txt=[`☕ O3 小卡｜${today()}｜${a.title}`,see&&`👀 我看到：${see}`,mean&&`💡 這代表：${mean}`,act&&`👣 我接下來做：${act}`].filter(Boolean).join("\n");
+  $("#take").innerHTML=`<div class="takecard">${esc(txt).replace(/\n/g,"<br>")}</div><button class="btn alt small" id="copyBtn">📋 複製小卡</button>${act?'<p class="small muted">「接下來做的一件事」已存在這台裝置，下次打開首頁會提醒你回頭看。</p>':""}`;
+  $("#copyBtn").onclick=async()=>{const ok=await copy(txt);$("#copyBtn").textContent=ok?"✅ 已複製":"複製失敗，請長按文字選取"};
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();return ok}}
+function promiseCard(){const p=store.get("promise",null);if(!p||!p.text)return "";
+  return `<section class="card" id="promise"><div class="bridge"><span class="lab">🔁 上次說好的一件事（${esc(p.date)}${BY[p.id]?"・"+BY[p.id].title:""}）</span><b>${esc(p.text)}</b>
+    <div class="row" style="margin-top:10px"><button class="btn mint small" data-p="done">✅ 做到了</button><button class="btn ghost small" data-p="wip">🌱 還在路上</button><button class="btn ghost small" data-p="del">🗑️ 清除</button></div><div id="pfb" role="status"></div></div></section>`}
+function bindPromise(){$$("#promise [data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;
+  if(k==="wip"){$("#pfb").innerHTML=`<p class="small">🧠 卡住也是資訊。是方向不清楚、時間不夠，還是少了誰的支持？可以把它縮成今天就做得到的一小步。</p>`;return}
+  store.set("promise",null);
+  if(k==="del"){$("#promise").remove();return}
+  confetti(24);$("#promise .bridge").innerHTML=`<b>🎉 說到做到！</b><p class="small" style="margin:4px 0 0">🧠 人是從經驗的反思中學習：做了之後，發生了什麼？你學到什麼？今天的 O3 可以從這裡聊起。</p>`})}
+
 /* ---------- activity shell ---------- */
 function renderAct(a){
   $("#timer").classList.remove("hidden");tSet(a.min*60);
@@ -538,24 +585,24 @@ function renderAct(a){
   </section>
   <section class="card">
     <div class="guide"><span class="av" aria-hidden="true">🧑‍🏫</span><div class="bubble"><span class="lab">引導語（可以照著唸）</span>${a.intro}
-      <ol class="steps small">${a.how.map(s=>`<li>${s}</li>`).join("")}</ol></div></div>
+      <details class="fold small"><summary>👣 怎麼玩（${a.how.length} 步）</summary><ol class="steps">${a.how.map(s=>`<li>${s}</li>`).join("")}</ol></details></div></div>
   </section>
-  <section class="card"><div class="lens"><span class="lab">🧠 領導者視角・心智模式</span><div class="mind">${a.mind}</div>${a.lens}</div></section>
+  <section class="card slim"><details class="lens"><summary><span class="lab">🧠 領導者視角・心智模式（點開看說明）</span><span class="mind">${a.mind}</span></summary>${a.lens}</details></section>
   <section class="card" id="body"></section>
   <section class="card">
     <h3>🔭 視角切換：從領導自己到領導組織</h3>
     <p class="small muted" style="margin:2px 0 0">同一件事，換一層看，常常看見不一樣的東西。</p>
     <div class="layers" id="layers">${LAYERS.map((l,i)=>`<button data-i="${i}"${i===0?' class="on"':""}>${l}</button>`).join("")}</div>
-    <div class="layerq" id="layerq">${a.layers[0]}</div>
+    <div class="layerq" id="layerq" aria-live="polite">${a.layers[0]}</div>
     <div class="row" style="margin-top:8px"><button class="btn ghost small" id="layerSwap">🔄 這一層換一題</button></div>
   </section>
   <section class="card">
     <h3>🪜 從事實到意義到行動</h3>
     <p class="small muted" style="margin:2px 0 0">剛剛的活動裡，你注意到什麼？用三個追問收斂成下一步。</p>
     <div class="fma">
-      <div style="background:var(--sky2)"><b>👀 我看到什麼？</b><span class="small muted">（事實）</span><input type="text" placeholder="剛剛我注意到…"></div>
-      <div style="background:var(--butter2)"><b>💡 這代表什麼？</b><span class="small muted">（意義：對我、對他、對團隊）</span><input type="text" placeholder="這可能代表…"></div>
-      <div style="background:var(--mint2)"><b>👣 我接下來做的一件事？</b><span class="small muted">（行動：小而具體）</span><input type="text" placeholder="這週我會…"></div>
+      <div style="background:var(--sky2)"><b>👀 我看到什麼？</b><span class="small muted">（事實）</span><input type="text" aria-label="我看到什麼" placeholder="剛剛我注意到…"></div>
+      <div style="background:var(--butter2)"><b>💡 這代表什麼？</b><span class="small muted">（意義：對我、對他、對團隊）</span><input type="text" aria-label="這代表什麼" placeholder="這可能代表…"></div>
+      <div style="background:var(--mint2)"><b>👣 我接下來做的一件事？</b><span class="small muted">（行動：小而具體）</span><input type="text" aria-label="我接下來做的一件事" placeholder="這週我會…"></div>
     </div>
     <div class="bubble small" style="margin-top:12px"><span class="lab">🪞 反思提問（留給自己）</span><span id="refl">${a.reflect}</span> <button class="chip" id="reflSwap">🔄 換一題</button></div>
   </section>
@@ -565,9 +612,12 @@ function renderAct(a){
       <button class="btn mint" id="doneBtn">✅ 完成這個活動</button>
       <button class="btn ghost" onclick="go('${next.id}')">下一個：${next.em} ${next.title}</button>
     </div>
+    <div id="take" role="status"></div>
     <div class="src">📚 出處：${a.src}</div>
   </section>`;
-  $("#doneBtn").onclick=()=>{markDone(a.id);confetti();tStop();$("#doneBtn").textContent="🎉 完成了！進入主題吧";};
+  const fi=$$(".fma input"),dr=DRAFT[a.id]=DRAFT[a.id]||["","",""];
+  fi.forEach((x,i)=>{x.value=dr[i];x.oninput=()=>{dr[i]=x.value}});
+  $("#doneBtn").onclick=()=>{markDone(a.id);confetti();tStop();$("#doneBtn").textContent="🎉 完成了！進入主題吧";takeaway(a,fi.map(x=>x.value.trim()))};
   let li=0,alt=false;const lq=()=>{$("#layerq").textContent=(alt?a.layers2:a.layers)[li]};
   $$("#layers button").forEach(b=>b.onclick=()=>{$$("#layers button").forEach(x=>x.classList.toggle("on",x===b));li=+b.dataset.i;alt=false;lq()});
   $("#layerSwap").onclick=()=>{alt=!alt;lq()};
@@ -584,7 +634,7 @@ const RENDER={};
 RENDER.weather=el=>{
   const s={w:null,lv:3,emo:null,need:null};
   el.innerHTML=`<h3>① 今天心裡的天氣是？</h3><div class="wx" style="margin-top:10px">${WX.map((w,i)=>`<button data-i="${i}"><span class="e">${w.e}</span>${w.n}</button>`).join("")}</div>
-  <div id="w2" class="hidden"><label class="f">② 強度：<span id="lvT">3</span> 級 <span class="muted small">（1 微風、5 強風）</span></label><input type="range" min="1" max="5" value="3" id="lv">
+  <div id="w2" class="hidden"><label class="f">② 強度：<span id="lvT">3</span> 級 <span class="muted small">（1 微風、5 強風）</span></label><input type="range" min="1" max="5" value="3" id="lv" aria-label="天氣強度">
   <p class="muted small" style="margin:4px 0">可以說說：「是什麼讓今天變成這個天氣？」</p>
   <h3 style="margin-top:14px">③ 背後的情緒訊號</h3><div class="opts" style="margin-top:8px" id="emo">${EMO.map((x,i)=>`<button class="opt" data-i="${i}">${x.e} ${x.n}</button>`).join("")}</div>
   <h3 style="margin-top:14px">④ 今天希望我怎麼陪你？</h3><div class="opts" style="margin-top:8px" id="need">${NEED.map((x,i)=>`<button class="opt" data-i="${i}">${x.e} ${x.n}</button>`).join("")}</div>
@@ -621,20 +671,27 @@ RENDER.images=el=>{
 
 /* ---------- 3. radar ---------- */
 RENDER.radar=el=>{
-  const last=store.get("radar_last",{v:[3,3,3,3,3,3,3,3],date:null});
-  const now=[...last.v];let sel=null;
-  el.innerHTML=`<p class="small muted" style="margin-top:0">上週基準：${last.date?esc(last.date):"還沒存過，先預設每項 3 分"}</p>
+  /* saved＝最近一次存檔；last＝比較基準。同一天重複存檔時，基準維持在「今天以前」那一次 */
+  let saved=store.get("radar_last",{v:[3,3,3,3,3,3,3,3],date:null});
+  const last=saved.date===today()?store.get("radar_prev",{v:[3,3,3,3,3,3,3,3],date:null}):saved;
+  const now=[...saved.v];let sel=null;
+  el.innerHTML=`<p class="small muted" style="margin-top:0">比較基準：${last.date?esc(last.date)+" 存的分數":"還沒存過，先預設每項 3 分"}</p>
   <div class="opts" id="dims">${RADAR.map((r,i)=>`<button class="opt" data-i="${i}">${r.k}</button>`).join("")}</div>
   <div class="radarbox" style="margin-top:8px"><svg viewBox="-70 -30 440 360" id="rsvg" role="img" aria-label="雷達圖"></svg></div>
-  <div class="legend"><span><i style="background:#b9a6d6"></i>上週</span><span><i style="background:#ff8f7a"></i>這週</span></div>
+  <div class="legend"><span><i style="background:#b9a6d6"></i>上次</span><span><i style="background:#ff8f7a"></i>這次</span></div>
   <div id="adj" class="hidden">
     <div class="stepper"><button id="minus" aria-label="減一分">－</button><span class="v" id="val"></span><button id="plus" aria-label="加一分">＋</button></div>
     <p class="center" id="dl"></p>
     <div class="bubble small" id="four"></div>
-    <label class="f">📝 一件具體事件（證據）</label><textarea id="ev" rows="2" placeholder="例如：週三的行政會報，第一次有組長主動提出要事先諮詢導師"></textarea>
-    <label class="f">🔭 下週想讓它往哪裡？需要什麼？</label><textarea id="nx" rows="2" placeholder="例如：維持 3 分，下週請教務處先在群組事先諮詢"></textarea>
-    <div class="row" style="margin-top:12px"><button class="btn" id="save">💾 存成本週</button><span class="small muted" id="saved"></span></div>
-  </div>`;
+    <label class="f">📝 一件具體事件（證據）</label><textarea id="ev" aria-label="具體事件" rows="2" placeholder="例如：週三的行政會報，第一次有組長主動提出要事先諮詢導師"></textarea>
+    <label class="f">🔭 下週想讓它往哪裡？需要什麼？</label><textarea id="nx" aria-label="下週方向" rows="2" placeholder="例如：維持 3 分，下週請教務處先在群組事先諮詢"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" id="save">💾 存成本週</button><span class="small muted" id="saved" role="status"></span></div>
+  </div>
+  <div id="rlog"></div>`;
+  function log(){const h=store.get("radar_log",[]).slice(-6).reverse();
+    $("#rlog",el).innerHTML=h.length?`<details class="fold" style="margin-top:14px"><summary>📈 最近的軌跡（${h.length} 筆）</summary>${h.map(x=>`<div class="stmt small"><b>${esc(x.date)}｜${esc(x.dim)} ${+x.from} → ${+x.to} 分</b>${x.ev?`<div>📝 ${esc(x.ev)}</div>`:""}${x.nx?`<div>🔭 ${esc(x.nx)}</div>`:""}</div>`).join("")}<button class="btn ghost small" id="rclr">🗑️ 清除軌跡</button></details>`:"";
+    const c=$("#rclr",el);if(c)c.onclick=()=>{store.set("radar_log",[]);log()}}
+  log();
   const svg=$("#rsvg",el),cx=150,cy=150,R=110,N=8;
   const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(a)*R*v/4,cy+Math.sin(a)*R*v/4]};
   const poly=vs=>vs.map((v,i)=>pt(i,v).join(",")).join(" ");
@@ -648,16 +705,16 @@ RENDER.radar=el=>{
     svg.innerHTML=g;
     $$("text",svg).forEach(t=>t.onclick=()=>choose(+t.dataset.i));
     if(sel!==null){const d=now[sel]-last.v[sel];$("#val",el).textContent=now[sel]+" 分";
-      $("#dl",el).innerHTML=`比上週 <span class="delta ${d>0?"up":d<0?"down":""}">${d>0?"⬆️ +"+d:d<0?"⬇️ "+d:"➡️ 持平"}</span>　${["","1 極待提升","2 仍可提升","3 可因應工作","4 充分展現"][now[sel]]}`;
+      $("#dl",el).innerHTML=`比上次 <span class="delta ${d>0?"up":d<0?"down":""}">${d>0?"⬆️ +"+d:d<0?"⬇️ "+d:"➡️ 持平"}</span>　${["","1 極待提升","2 仍可提升","3 可因應工作","4 充分展現"][now[sel]]}`;
       $("#four",el).innerHTML=`<span class="lab">${RADAR[sel].k}的 4 分樣貌</span>${RADAR[sel].d}<span class="lab" style="margin-top:8px">💬 可以聊聊</span><ul class="steps" style="margin-top:0">${RADAR[sel].q.map(x=>`<li>${x}</li>`).join("")}</ul>`}
   }
-  function choose(i){for(let k=0;k<N;k++)now[k]=last.v[k];sel=i;
+  function choose(i){for(let k=0;k<N;k++)now[k]=saved.v[k];sel=i;
     $$("#dims .opt",el).forEach(b=>b.classList.toggle("on",+b.dataset.i===i));$("#adj",el).classList.remove("hidden");draw()}
   $$("#dims .opt",el).forEach(b=>b.onclick=()=>choose(+b.dataset.i));
   $("#minus",el).onclick=()=>{if(now[sel]>1)now[sel]--;draw()};
   $("#plus",el).onclick=()=>{if(now[sel]<4)now[sel]++;draw()};
-  $("#save",el).onclick=()=>{store.set("radar_last",{v:[...now],date:today()});const h=store.get("radar_log",[]);h.push({date:today(),dim:RADAR[sel].k,from:last.v[sel],to:now[sel],ev:$("#ev",el).value,nx:$("#nx",el).value});store.set("radar_log",h.slice(-30));
-    last.v=[...now];last.date=today();$("#saved",el).textContent="已存！用證據看自己，是領導者的誠實 ✨";draw();confetti(14,["🕸️","✨","💜"])};
+  $("#save",el).onclick=()=>{if(saved.date!==today())store.set("radar_prev",saved);saved={v:[...now],date:today()};store.set("radar_last",saved);const h=store.get("radar_log",[]).filter(x=>!(x.date===today()&&x.dim===RADAR[sel].k));h.push({date:today(),dim:RADAR[sel].k,from:last.v[sel],to:now[sel],ev:$("#ev",el).value,nx:$("#nx",el).value});store.set("radar_log",h.slice(-30));
+    log();$("#saved",el).textContent="已存！用證據看自己，是領導者的誠實 ✨";draw();confetti(14,["🕸️","✨","💜"])};
   draw();
 };
 
@@ -677,7 +734,7 @@ RENDER.wheel=el=>{
     $("#swap",el).onclick=()=>{let q;do{q=pick(s.q)}while(q===$("#wq",el).textContent);$("#wq",el).textContent=q}}
   $("#spin",el).onclick=()=>{if(busy)return;busy=true;$("#res",el).classList.add("hidden");
     rot+=360*5+Math.floor(Math.random()*360);wh.style.transform=`rotate(${rot}deg)`;
-    setTimeout(()=>{const a=rot%360;const idx=Math.floor(((360-a)%360)/72);cur=keys[idx];show();busy=false;confetti(12,[STEPS[cur].em,"✨"])},4100)};
+    setTimeout(()=>{if(!el.isConnected)return;const a=rot%360;const idx=Math.floor(((360-a)%360)/72);cur=keys[idx];show();busy=false;confetti(12,[STEPS[cur].em,"✨"])},matchMedia("(prefers-reduced-motion:reduce)").matches?200:4100)};
 };
 
 /* ---------- 5. detective ---------- */
@@ -695,7 +752,7 @@ const STMT=[
  {s:"李主任這個月請了 3 天假。",f:true,w:"有次數、有時間，是事實。"},
  {s:"李主任最近態度很消極。",f:false,w:"「態度消極」是評論，可以先回到看到的行為。"}
 ];
-const JUDGE=["總是","從不","從來","根本","又","太","很差","不在乎","抗拒","故意","應該","都不","一直","懶","態度","消極","找麻煩","不配合","沒用","亂","爛","每次","大家都","不負責","擺爛","愛","老是"];
+const JUDGE=["總是","從不","從來","根本","又","太","很差","不在乎","抗拒","故意","應該","都不","一直","懶","態度","消極","找麻煩","不配合","沒用","亂","爛","每次","大家都","不負責","擺爛","愛遲到","愛抱怨","愛計較","老是"];
 RENDER.detective=el=>{
   const set=shuffle(STMT).slice(0,6);let got=0,ans=0;
   el.innerHTML=`<div class="row"><h3 class="grow"><span class="mag">🔍</span> 第一關：事實還是評論？</h3><span class="score" id="sc">0 / 6</span></div>
@@ -704,13 +761,13 @@ RENDER.detective=el=>{
   <div id="lv2" class="hidden">
     <h3 style="margin-top:18px">🕵️ 第二關：只講事實</h3>
     <label class="f">用一句「只有事實」的話，描述這週一件讓你在意的事</label>
-    <textarea id="fact" rows="2" placeholder="例如：週二的課發會，有三位老師沒有發言，會議提早 20 分鐘結束。"></textarea>
+    <textarea id="fact" aria-label="只有事實的一句話" rows="2" placeholder="例如：週二的課發會，有三位老師沒有發言，會議提早 20 分鐘結束。"></textarea>
     <div id="chk" class="small" style="margin-top:6px"></div>
     <h3 style="margin-top:18px">🪜 第三關：沿著 3B 往下好奇</h3>
     <div class="ladder" style="margin-top:8px">
       <div class="rung" style="--c:var(--sky2)"><b>Behavior 行為（事實）</b><div id="bEcho" class="small muted">寫好上面那句，會出現在這裡</div></div>
-      <div class="rung" style="--c:var(--lav2)"><b>Ways of Being 存在狀態</b><div class="small muted">他（或我）現在可能是什麼狀態？忙、累、不安、被卡住？</div><input type="text" placeholder="我猜他可能…" id="wob"></div>
-      <div class="rung" style="--c:var(--rose2)"><b>Belief 信念</b><div class="small muted">他可能看重什麼？害怕什麼？</div><input type="text" placeholder="他可能很重視…／擔心…" id="bel"></div>
+      <div class="rung" style="--c:var(--lav2)"><b>Ways of Being 存在狀態</b><div class="small muted">他（或我）現在可能是什麼狀態？忙、累、不安、被卡住？</div><input type="text" placeholder="我猜他可能…" id="wob" aria-label="存在狀態"></div>
+      <div class="rung" style="--c:var(--rose2)"><b>Belief 信念</b><div class="small muted">他可能看重什麼？害怕什麼？</div><input type="text" placeholder="他可能很重視…／擔心…" id="bel" aria-label="信念"></div>
     </div>
     <p class="small" style="margin-top:10px">💬 可以接著問對方：「我看到＿＿，我好奇你那時候在想什麼？」</p>
   </div>`;
@@ -721,8 +778,9 @@ RENDER.detective=el=>{
     $("#sc",el).textContent=`${got} / 6`;
     if(ans===6){$("#sc",el).insertAdjacentHTML("afterend",`<div class="lens small" style="width:100%;margin-top:6px">🧠 評論會關上對話，事實會打開對話。領導者先收集事實，再好奇意義。</div>`);$("#lv2",el).classList.remove("hidden");if(got>=5)confetti(20,["🔍","🕵️","✨"]);$("#lv2",el).scrollIntoView({behavior:"smooth",block:"start"})}
   }));
-  $("#fact",el).oninput=e=>{const v=e.target.value.trim();const hits=JUDGE.filter(w=>v.includes(w));
-    let h=esc(v);hits.sort((a,b)=>b.length-a.length).forEach(w=>{h=h.split(esc(w)).join(`<mark>${esc(w)}</mark>`)});
+  $("#fact",el).oninput=e=>{const v=e.target.value.trim();const words=[...JUDGE].sort((a,b)=>b.length-a.length);const hits=[];
+    /* 前半是含有評論字、但本身中性的詞，先吃掉以免誤判 */
+    const h=v.split(new RegExp(`(太太|太陽|太極|太鼓|亂數|${words.join("|")})`)).map(p=>{if(!JUDGE.includes(p))return esc(p);if(!hits.includes(p))hits.push(p);return `<mark>${esc(p)}</mark>`}).join("");
     $("#bEcho",el).innerHTML=v?h:"寫好上面那句，會出現在這裡";
     $("#chk",el).innerHTML=!v?"":hits.length?`🧐 偵探提醒：「${hits.map(esc).join("」「")}」可能帶有評論喔，試試換成看到、聽到的具體行為。`:`👍 看起來很像事實！有沒有時間、次數或原話？`};
 };
@@ -743,8 +801,9 @@ const NVC=[
 RENDER.nvc=el=>{
   let sc=0;const v={o:"",f:"",n:"",r:""};
   const LAB={o:["👀 觀察","我看到／聽到…（不評論）"],f:["💗 感受","我感到…（感受是自己的）"],n:["🌱 需要","因為我需要／重視…"],r:["🙏 請求","你願意…嗎？（明確、正向、可行動）"]};
-  el.innerHTML=`<h3>① 挑一句刺刺的話</h3><div class="opts" style="margin-top:8px" id="hs">${NVC.map((x,i)=>`<button class="opt${i===0?" on":""}" data-i="${i}">${x.h}</button>`).join("")}<button class="opt" data-i="own">✏️ 我自己的一句</button></div>
-  <input type="text" id="own" class="hidden" style="margin-top:8px" placeholder="寫下你最近說過、或聽過的一句刺刺的話">
+  el.innerHTML=`<h3>① 挑一句刺刺的話</h3><div class="opts" style="margin-top:8px" id="hs">${NVC.map((x,i)=>`<button class="opt${i===0?" on":""}" data-i="${i}"${i>5?" hidden":""}>${x.h}</button>`).join("")}<button class="opt" data-i="own">✏️ 我自己的一句</button></div>
+  <button class="btn ghost small" id="more" style="margin-top:8px">👇 看全部 ${NVC.length} 句</button>
+  <input type="text" id="own" aria-label="我自己的一句刺刺的話" class="hidden" style="margin-top:8px" placeholder="寫下你最近說過、或聽過的一句刺刺的話">
   <div class="harsh" style="margin-top:12px" id="harsh"></div>
   <h3 style="margin-top:16px">② 改寫成四步</h3><div id="fields"></div>
   <h3 style="margin-top:16px">③ 唸唸看 🎤</h3><div class="preview" id="pv"></div>
@@ -755,18 +814,19 @@ RENDER.nvc=el=>{
   function fields(){const x=sc==="own"?null:NVC[sc];
     $("#fields",el).innerHTML=Object.keys(LAB).map(k=>`<label class="f">${LAB[k][0]} <span class="muted small">${LAB[k][1]}</span></label>
       ${x?`<div class="opts" style="margin-bottom:6px">${x[k].map(t=>`<button class="opt" data-k="${k}">${t}</button>`).join("")}</div>`:""}
-      <input type="text" data-k="${k}" value="${esc(v[k])}" placeholder="可以點上面的建議，或自己寫">`).join("");
+      <input type="text" aria-label="${LAB[k][0].slice(3)}" data-k="${k}" value="${esc(v[k])}" placeholder="可以點上面的建議，或自己寫">`).join("");
     $$("#fields .opt",el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;v[k]=b.textContent;$(`input[data-k=${k}]`,el).value=v[k];
       $$(`#fields .opt[data-k=${k}]`,el).forEach(z=>z.classList.toggle("on",z===b));pv()});
     $$("#fields input",el).forEach(i=>i.oninput=()=>{v[i.dataset.k]=i.value;pv()});
     $("#harsh",el).textContent=x?x.h:($("#own",el).value||"（在上面寫下你的那一句）");$("#mdl",el).innerHTML="";$("#model",el).classList.toggle("hidden",!x)}
-  const strip=s=>s.replace(/^(我看到|我聽到|我感到|我覺得|因為|你願意)/,"").replace(/[。？?]$/,"");
+  const strip=s=>s.replace(/^(我注意到|我看到|我聽到|我感到|我覺得|因為)/,"").replace(/[。？?]$/,"");
   function pv(){const sl=(k,ph)=>`<span class="slot">${v[k]?esc(strip(v[k])):ph}</span>`;
     $("#pv",el).innerHTML=`「我注意到${sl("o","＿＿＿")}，我感到${sl("f","＿＿")}，因為${sl("n","＿＿＿")}。${sl("r","你願意＿＿嗎")}？」`}
   $$("#hs .opt",el).forEach(b=>b.onclick=()=>{$$("#hs .opt",el).forEach(z=>z.classList.remove("on"));b.classList.add("on");
     sc=b.dataset.i==="own"?"own":+b.dataset.i;$("#own",el).classList.toggle("hidden",sc!=="own");Object.keys(v).forEach(k=>v[k]="");fields();pv()});
   $("#own",el).oninput=()=>{$("#harsh",el).textContent=$("#own",el).value||"（在上面寫下你的那一句）"};
   $("#model",el).onclick=()=>{if(sc!=="own")$("#mdl",el).innerHTML=`<div class="bridge" style="margin-top:10px;background:var(--rose2);border-color:var(--rose)"><span class="lab">💌 示範改寫</span>${NVC[sc].model}</div>`};
+  $("#more",el).onclick=()=>{$$("#hs .opt",el).forEach(b=>b.hidden=false);$("#more",el).remove()};
   fields();pv();
 };
 
@@ -790,10 +850,16 @@ const ARCI_KEY=[
 ];
 const RCYCLE=["","A","R","C","I"],RNAME={A:"當責",R:"負責執行",C:"事先諮詢",I:"事後告知"};
 RENDER.arci=el=>{
-  let sc=0,roles={},timer=null;
-  el.innerHTML=`<h3>① 選一件事</h3><div class="opts" style="margin-top:8px" id="scs">${ARCI_SC.map((x,i)=>`<button class="opt${i===0?" on":""}" data-i="${i}">${x.t}</button>`).join("")}</div>
+  const CAT=[["一般校務",t=>!/^(🏫|🎉)/u.test(t)],["🏫 小校",t=>t.startsWith("🏫")],["🎉 活動",t=>t.startsWith("🎉")]];
+  let cat=store.get("arci_cat",0);if(!CAT[cat])cat=0;
+  let sc=ARCI_SC.findIndex(x=>CAT[cat][1](x.t)),roles={},timer=null;
+  const OWN={t:"",p:[]};const cur=()=>sc==="own"?OWN:ARCI_SC[sc];
+  el.innerHTML=`<h3>① 選一件事</h3><div class="layers" id="cats">${[...CAT.map(c=>c[0]),"✏️ 我的"].map((n,i)=>`<button data-c="${i}">${n}</button>`).join("")}</div>
+  <div class="opts" style="margin-top:10px" id="scs"></div>
+  <div id="ownBox" class="hidden"><label class="f" for="ownT">我手上的事</label><input type="text" id="ownT" placeholder="例如：下學期的課後社團重新安排">
+    <label class="f" for="ownP">牽動到誰（用頓號分開，可以改）</label><input type="text" id="ownP" value="校長、教導主任、總務主任、幹事、導師、家長、學生"></div>
   <h3 style="margin-top:16px">② 幫利益關係人分角色</h3>
-  <p class="small muted" style="margin:2px 0 8px">點一下切換：<b style="color:#ff8f7a">A</b> 當責（最終扛結果，建議只有一位）・<b style="color:#7fb1e6">R</b> 負責執行・<b style="color:#5fb38f">C</b> 事先諮詢・<b style="color:#a989d6">I</b> 事後告知</p>
+  <p class="small muted" style="margin:2px 0 8px">點一下切換：<b style="color:#b8422c">A</b> 當責（最終扛結果，建議只有一位）・<b style="color:#2a66a5">R</b> 負責執行・<b style="color:#23704f">C</b> 事先諮詢・<b style="color:#7048ab">I</b> 事後告知</p>
   <div class="stk" id="stk"></div><p class="small" id="tip" style="margin:8px 0 0"></p>
   <div class="row" style="margin-top:10px"><button class="btn ghost" id="ansBtn">🤖 看 AI 判讀（參考答案）</button></div>
   <div id="ans" class="hidden" style="margin-top:10px"></div>
@@ -801,8 +867,8 @@ RENDER.arci=el=>{
   <div class="row"><button class="btn alt" id="draw">🎭 抽一個角色</button></div>
   <div id="role" class="hidden" style="margin-top:12px"></div>
   <p class="src">ARCI 字母採通用解釋（Accountable、Responsible、Consulted、Informed），講義原文未逐字母定義。</p>`;
-  function stk(){const x=ARCI_SC[sc];
-    $("#stk",el).innerHTML=x.p.map(([e,n],i)=>`<button data-i="${i}" data-r="${roles[i]||""}"><span class="r">${roles[i]||"?"}</span>${e} ${n}<br><span class="small muted">${roles[i]?RNAME[roles[i]]:"點我分配"}</span></button>`).join("");
+  function stk(){const x=cur();
+    $("#stk",el).innerHTML=x.p.map(([e,n],i)=>`<button data-i="${i}" data-r="${roles[i]||""}"><span class="r">${roles[i]||"?"}</span>${e} ${esc(n)}<br><span class="small muted">${roles[i]?RNAME[roles[i]]:"點我分配"}</span></button>`).join("");
     $$("#stk button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;roles[i]=RCYCLE[(RCYCLE.indexOf(roles[i]||"")+1)%RCYCLE.length];if(!roles[i])delete roles[i];stk();const an=$("#ans",el);if(an&&!an.classList.contains("hidden"))ans()});
     const a=Object.values(roles).filter(r=>r==="A").length,c=Object.values(roles).filter(r=>r==="C").length;
     $("#tip",el).innerHTML=a>1?"🤔 有 "+a+" 位當責（A），當責的人太多，常常變成沒人扛，要不要只留一位？":a===1&&c>0?"👍 很好！有一位當責，也想到誰需要事先被諮詢。這就是把「我的事」變成「我們的事」。":a===1?"🙂 有當責了。想想看：誰需要「事先」被問到，免得事後才知道？":"✋ 先找出最終扛結果的那一位（A）。"}
@@ -817,21 +883,29 @@ RENDER.arci=el=>{
       <p style="margin:10px 0 4px">💡 ${k.why}</p>
       <p class="small muted" style="margin:6px 0 0">判讀原則：A 只有一位、最終扛結果；R 實際動手做；C 在決定「之前」要被問到；I 在決定「之後」要被告知。參考答案依一般學校分工推論，各校授權不同；差異處正是對話的好題材：你為什麼這樣分？</p>${/小校/.test(x.t)?`<p class="small muted" style="margin:6px 0 0">🏫 小校編制：校長、教導處（教務組、訓導組）、總務處、幹事（人事＋主計）。沒有學務處、輔導室、會計室與人事室，相關業務由上述角色兼辦。</p>`:""}</div>`}
   $("#ansBtn",el).onclick=()=>{const a=$("#ans",el);if(a.classList.contains("hidden")){ans();a.classList.remove("hidden");$("#ansBtn",el).textContent="🙈 收起參考答案";a.scrollIntoView({behavior:"smooth",block:"nearest"})}else{a.classList.add("hidden");$("#ansBtn",el).textContent=ANSLBL}};
-  $$("#scs .opt",el).forEach(b=>b.onclick=()=>{$$("#scs .opt",el).forEach(z=>z.classList.remove("on"));b.classList.add("on");sc=+b.dataset.i;roles={};stk();$("#ans",el).classList.add("hidden");$("#ansBtn",el).textContent=ANSLBL;$("#role",el).classList.add("hidden");clearInterval(timer)});
-  $("#draw",el).onclick=()=>{clearInterval(timer);const x=ARCI_SC[sc];const i=Math.floor(Math.random()*x.p.length);const [e,n]=x.p[i];const r=roles[i];
+  function choose(v){sc=v;roles={};$$("#scs .opt",el).forEach(z=>z.classList.toggle("on",+z.dataset.i===sc));stk();$("#ans",el).classList.add("hidden");$("#ansBtn",el).textContent=ANSLBL;$("#ansBtn",el).classList.toggle("hidden",sc==="own");$("#role",el).classList.add("hidden");clearInterval(timer)}
+  function readOwn(){OWN.t=$("#ownT",el).value.trim();OWN.p=$("#ownP",el).value.split(/[、,，;；]/).map(n=>n.trim()).filter(Boolean).slice(0,12).map(n=>["🙂",n])}
+  function setCat(c){const own=c===CAT.length;$$("#cats button",el).forEach((b,i)=>b.classList.toggle("on",i===c));$("#ownBox",el).classList.toggle("hidden",!own);$("#scs",el).classList.toggle("hidden",own);
+    if(own){readOwn();choose("own");return}
+    store.set("arci_cat",c);const list=ARCI_SC.map((x,i)=>[x.t,i]).filter(([t])=>CAT[c][1](t));
+    $("#scs",el).innerHTML=list.map(([t,i])=>`<button class="opt" data-i="${i}">${t.replace(/^.+｜/u,"")}</button>`).join("");
+    $$("#scs .opt",el).forEach(b=>b.onclick=()=>choose(+b.dataset.i));choose(list[0][1])}
+  $$("#cats button",el).forEach((b,i)=>b.onclick=()=>setCat(i));
+  $("#ownT",el).oninput=()=>{OWN.t=$("#ownT",el).value.trim()};$("#ownP",el).oninput=()=>{readOwn();choose("own")};
+  $("#draw",el).onclick=()=>{clearInterval(timer);const x=cur();if(!x.p.length)return;const i=Math.floor(Math.random()*x.p.length);const [e,n]=x.p[i];const r=roles[i];
     const prompt=r==="C"?"我希望在決定之前就被問到，因為…":r==="I"?"就算不用參與決定，我也希望在＿＿之前被告知，因為…":r==="A"?"最後結果是我要扛的，我最擔心的是…":r==="R"?"要我去執行，我最需要的支援是…":"這件事跟我有關，我最在意的是…";
     $("#role",el).classList.remove("hidden");
-    $("#role",el).innerHTML=`<div class="rolecard"><span class="e">${e}</span><h3>你現在是「${n}」</h3>${r?`<span class="chip">${r}・${RNAME[r]}</span>`:""}
-      <p style="margin:8px 0">用他的口吻說 30 秒：<br><b>「關於${x.t}，${prompt}」</b></p>
+    $("#role",el).innerHTML=`<div class="rolecard"><span class="e">${e}</span><h3>你現在是「${esc(n)}」</h3>${r?`<span class="chip">${r}・${RNAME[r]}</span>`:""}
+      <p style="margin:8px 0">用他的口吻說 30 秒：<br><b>「關於${esc(x.t.replace(/^.+｜/u,"")||"這件事")}，${prompt}」</b></p>
       <div class="ring"><svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="44" fill="none" stroke="#f0e4da" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#ff8f7a" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg><span class="n" id="sec">30</span></div>
       <div class="row" style="justify-content:center"><button class="btn" id="go30">▶️ 開始 30 秒</button><button class="btn ghost" id="again">🔄 換人</button></div>
       <p class="small muted" style="margin-top:8px">🧠 沒有人是笨蛋：他的立場背後，一定有他在乎的東西。說完後回到自己的位置想一想，剛剛聽到什麼新的需要？這份差異可以成為什麼力量？</p></div>`;
     $("#again",el).onclick=()=>$("#draw",el).onclick();
     $("#go30",el).onclick=()=>{clearInterval(timer);let s=30;$("#sec",el).textContent=s;$("#arc",el).style.strokeDashoffset=0;
-      timer=setInterval(()=>{s--;const sec=$("#sec",el);if(!sec){clearInterval(timer);return}sec.textContent=s;$("#arc",el).style.strokeDashoffset=276.5*(1-s/30);
+      timer=setInterval(()=>{s--;const sec=$("#sec",el);if(!sec||!el.isConnected){clearInterval(timer);return}sec.textContent=s;$("#arc",el).style.strokeDashoffset=276.5*(1-s/30);
         if(s<=0){clearInterval(timer);sec.textContent="🎉";chime();confetti(14,["🎭","✨","💚"])}},1000)};
     $("#role",el).scrollIntoView({behavior:"smooth",block:"nearest"})};
-  stk();
+  setCat(cat);
 };
 
 /* ---------- 8. bingo ---------- */
@@ -841,7 +915,7 @@ RENDER.bingo=el=>{
   el.innerHTML=`<div id="ban"></div><div class="bingo" id="bg"></div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="newcard">🔀 換一張卡</button></div>
   <div id="rem" style="margin-top:12px"></div>
-  <div id="pickone" class="hidden"><label class="f">🌟 本週想練習繞過哪個坑？寫下一個小行動</label><textarea rows="2" placeholder="例如：下次交辦任務時，同時約好一個檢核時間"></textarea></div>`;
+  <div id="pickone" class="hidden"><label class="f">🌟 本週想練習繞過哪個坑？寫下一個小行動</label><textarea rows="2" aria-label="本週小行動" placeholder="例如：下次交辦任務時，同時約好一個檢核時間"></textarea></div>`;
   function draw(){
     const lines=LINES.filter(l=>l.every(i=>on.has(i)));const inLine=new Set(lines.flat());
     $("#bg",el).innerHTML=cells.map((c,i)=>`<button class="cell${on.has(i)?" on":""}${inLine.has(i)?" line":""}" data-i="${i}">${c.t}</button>`).join("");
