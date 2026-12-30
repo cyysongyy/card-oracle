@@ -243,6 +243,45 @@ mark{background:#ffd9d0;border-radius:4px;padding:0 2px}
 .qrm .url{word-break:break-all;font-size:.8rem;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+html.o3lock body>*:not(#o3gate){display:none!important}
+#o3gate{position:fixed;inset:0;z-index:99999;background:#fff8ee;display:flex;align-items:center;justify-content:center;font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+#o3gate .box{background:#fff;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.12);padding:28px 26px;width:min(92vw,340px);text-align:center}
+#o3gate h2{margin:6px 0 4px;font-size:1.3rem;color:#8a4b12}
+#o3gate p{margin:0 0 14px;color:#777;font-size:.9rem}
+#o3gate input{width:100%;box-sizing:border-box;padding:12px;font-size:1.1rem;text-align:center;border:2px solid #e3c9a6;border-radius:12px;margin-bottom:10px}
+#o3gate button{width:100%;padding:12px;font-size:1.05rem;border:0;border-radius:12px;background:#c9782c;color:#fff;cursor:pointer}
+#o3gate .err{color:#c0392b;font-size:.85rem;min-height:1.2em;margin-top:8px}
+</style>
+<script>
+/* O3 暖身小站密碼閘門：僅擋一般使用者（純靜態網站，雜湊值存在頁面中，非高強度安全）。關閉分頁後需重新輸入。 */
+(function () {
+  var H = 'ec583b6dc71d51a102a461ee850d5820503efda88194f57ef6cf3547fcc76c05', K = 'o3_ok';
+  async function sha(s) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+  try { if (sessionStorage.getItem(K) === H) return; } catch (e) {}
+  document.documentElement.classList.add('o3lock');
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'o3gate';
+    g.innerHTML = '<div class="box"><div style="font-size:2.4rem">☕</div><h2>O3 暖身小站</h2><p>請輸入密碼才能使用</p>' +
+      '<input id="o3pw" type="password" placeholder="密碼" autocomplete="off"><button id="o3go" type="button">進入</button><div class="err" id="o3err"></div></div>';
+    document.body.appendChild(g);
+    var pw = g.querySelector('#o3pw'), err = g.querySelector('#o3err');
+    async function go() {
+      var v = pw.value.trim(); if (!v) return;
+      var ok = false;
+      try { ok = (await sha('o3-warmup|' + v)) === H; } catch (e) { err.textContent = '此瀏覽器無法驗證密碼，請改用 Chrome 或 Edge'; return; }
+      if (ok) { try { sessionStorage.setItem(K, H); } catch (e) {} document.documentElement.classList.remove('o3lock'); g.remove(); }
+      else { err.textContent = '密碼錯誤，請再試一次'; pw.value = ''; pw.focus(); }
+    }
+    g.querySelector('#o3go').onclick = go;
+    pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    pw.focus();
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
